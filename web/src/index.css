@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/* Paleta d'arxiu dels anys trenta. Tots els parells text/fons compleixen WCAG 2.2 AA. */
+@theme {
+  --color-paper: #f4ecd8;      /* paper envellit */
+  --color-paper-2: #ebe0c4;    /* carpeta */
+  --color-card: #fbf7ec;       /* fitxa */
+  --color-ink: #2b2118;        /* tinta (15:1 sobre paper) */
+  --color-ink-2: #4d3f31;      /* tinta secundària (8:1) */
+  --color-sepia: #7a3e1d;      /* accent (7,1:1) */
+  --color-sepia-dark: #5c2c12;
+  --color-stamp: #9b1c1c;      /* segell vermell (6,6:1) */
+  --color-ok: #2f5d3a;         /* verd arxiu (7:1) */
+  --color-warn: #7a5a00;       /* ocre fosc (5,6:1) */
+  --color-line: #c9b892;
+  --font-display: "Special Elite", "Courier New", monospace;
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-sans: "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+
+@layer base {
+html { background: var(--color-paper); color: var(--color-ink); }
+body {
+  margin: 0; min-height: 100vh; font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.6;
+  background-color: var(--color-paper);
+  background-image: radial-gradient(rgba(122, 62, 29, 0.05) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+:root[data-text="gran"] body { font-size: 1.1875rem; }
+
+h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: 0.01em; }
+.lectura { font-family: var(--font-serif); font-size: 1.08em; }
+.lectura p + p { margin-top: 0.85em; }
+
+/* Focus visible i ben contrastat (WCAG 2.4.7 / 2.4.11) */
+:focus-visible { outline: 3px solid var(--color-sepia); outline-offset: 2px; border-radius: 3px; }
+
+}
+
+@layer components {
+.fitxa {
+  background: var(--color-card); border: 1px solid var(--color-line); border-radius: 6px;
+  box-shadow: 0 1px 0 rgba(43, 33, 24, 0.08), 0 6px 18px -12px rgba(43, 33, 24, 0.35);
+}
+.carpeta { background: var(--color-paper-2); border: 1px solid var(--color-line); border-radius: 8px; }
+.segell {
+  font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.08em;
+  border: 2px solid currentColor; border-radius: 4px; padding: 0.1rem 0.5rem; display: inline-block;
+  transform: rotate(-2deg);
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 44px; padding: 0.5rem 1.1rem; border-radius: 6px; font-weight: 700;
+  border: 2px solid var(--color-sepia); cursor: pointer; transition: background-color 0.15s, color 0.15s;
+  text-decoration: none;
+}
+.btn-primari { background: var(--color-sepia); color: #fff; }
+.btn-primari:hover { background: var(--color-sepia-dark); border-color: var(--color-sepia-dark); }
+.btn-secundari { background: transparent; color: var(--color-sepia); }
+.btn-secundari:hover { background: rgba(122, 62, 29, 0.08); }
+.btn-perill { background: var(--color-stamp); border-color: var(--color-stamp); color: #fff; }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.camp {
+  width: 100%; min-height: 44px; padding: 0.5rem 0.75rem; border: 2px solid var(--color-line);
+  border-radius: 6px; background: #fff; color: var(--color-ink); font: inherit;
+}
+.camp:focus { border-color: var(--color-sepia); }
+.etiqueta { display: block; font-weight: 700; margin-bottom: 0.25rem; }
+.taula { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.taula th, .taula td { border-bottom: 1px solid var(--color-line); padding: 0.45rem 0.5rem; text-align: left; vertical-align: top; }
+.taula th { background: var(--color-paper-2); font-weight: 700; position: sticky; top: 0; }
+}
+
+.aparicio { animation: aparicio 0.35s ease-out both; }
+@keyframes aparicio { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Moviment reduït: preferència del sistema o opció de l'aplicació */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+:root[data-moviment="reduit"] *, :root[data-moviment="reduit"] *::before, :root[data-moviment="reduit"] *::after {
+  animation: none !important; transition: none !important; scroll-behavior: auto !important;
+}
+@media (forced-colors: active) { .btn, .fitxa, .camp { border: 1px solid CanvasText; } }
+@media print { header, nav, .no-imprimir { display: none !important; } body { background: #fff; } }

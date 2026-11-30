@@ -1,0 +1,37 @@
+{
+  "name": "expedient1931",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Expedient 1931 — Els secrets de la Segona República. Joc d'investigació històrica per a 4t d'ESO.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build && node scripts/verificar-build.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "imatges": "node scripts/descarregar-imatges.mjs"
+  },
+  "dependencies": {
+    "@fontsource/atkinson-hyperlegible": "^5.3.0",
+    "@fontsource/source-serif-4": "^5.3.1",
+    "@fontsource/special-elite": "^5.3.0",
+    "@supabase/supabase-js": "^2.119.2",
+    "exceljs": "^4.4.0",
+    "jszip": "^3.10.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}
